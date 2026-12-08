@@ -1,0 +1,247 @@
+
+
+:root, [data-theme="dark"] {
+	/* Accents - Catppuccin Mocha */
+	--rosewater:	#f5e0dc;
+	--flamingo:		#f2cdcd;
+	--pink:			#f5c2e7;
+	--mauve:		#cba6f7;
+	--red:			#f38ba8;
+	--maroon:		#eba0ac;
+	--peach:		#fab387;
+	--yellow:		#f9e2af;
+	--green:		#a6e3a1;
+	--teal:			#94e2d5;
+	--sky:			#89dceb;
+	--sapphire:		#74c7ec;
+	--blue:			#89b4fa;
+	--lavender:		#b4befe;
+
+	/* Neutrals - Catppuccin Mocha */
+	--text:			#cdd6f4;
+	--subtext1:		#bac2de;
+	--subtext0:		#a6adc8;
+	--overlay2:		#9399b2;
+	--overlay1:		#7f849c;
+	--overlay0:		#6c7086;
+	--surface2:		#585b70;
+	--surface1:		#45475a;
+	--surface0:		#313244;
+	--base:			#1e1e2e;
+	--mantle:		#181825;
+	--crust:		#11111b;
+
+	/* Rôles (utilisés dans le reste du CSS) */
+	--link:			var(--sapphire);
+	--link-hover:	var(--peach);
+	--name:			var(--teal);
+	--muted:		var(--subtext0);
+	--secondary:	var(--subtext1);
+	--btn-bg:		var(--blue);
+	--btn-fg:		var(--mantle);
+	--btn-hover-bg:	var(--peach);
+
+	--gui-border-radius: 14px;
+}
+[data-theme="light"] {
+	/* Accents - Catppuccin Latte */
+	--rosewater:	#dc8a78;
+	--flamingo:		#dd7878;
+	--pink:			#ea76cb;
+	--mauve:		#8839ef;
+	--red:			#d20f39;
+	--maroon:		#e64553;
+	--peach:		#fe640b;
+	--yellow:		#df8e1d;
+	--green:		#40a02b;
+	--teal:			#179299;
+	--sky:			#04a5e5;
+	--sapphire:		#209fb5;
+	--blue:			#1e66f5;
+	--lavender:		#7287fd;
+
+	/* Neutrals - Catppuccin Latte */
+	--text:			#4c4f69;
+	--subtext1:		#5c5f77;
+	--subtext0:		#6c6f85;
+	--overlay2:		#7c7f93;
+	--overlay1:		#8c8fa1;
+	--overlay0:		#9ca0b0;
+	--surface2:		#acb0be;
+	--surface1:		#bcc0cc;
+	--surface0:		#ccd0da;
+	--base:			#eff1f5;
+	--mantle:		#e6e9ef;
+	--crust:		#dce0e8;
+
+	/*
+		Rôles - Latte : les accents officiels sont trop clairs pour du texte
+		(moins de 4.5:1), on utilise des teintes plus sombres. Les accents
+		restent utilisés pour la décoration (bordures, soulignements).
+	*/
+	--link:			#0f46b8;
+	--link-hover:	#8f3500;
+	--name:			#0a5a5e;
+	--muted:		#535670;
+	--secondary:	var(--text);
+	--btn-bg:		#1550d0;
+	--btn-fg:		var(--base);
+	--btn-hover-bg:	#c2410c;
+
+	--gui-border-radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+	font-family: "Roboto",Arial, Helvetica, sans-serif;
+	transition: color .3s, background-color .3s, border-color .3s;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 100%;
+}
+
+body {
+    background-color: var(--crust);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+	gap: 10px;
+}
+
+header {
+    display: flex;
+	flex-direction: row;
+    justify-content: space-between;
+    padding: 10px;
+    background-color: #1e1e2e12;
+	border: 1px solid var(--lavender);
+	border-radius: 10px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	margin: 10px 90px;
+	padding: 20px 25px;
+	backdrop-filter: blur(3px);
+
+    a {
+        text-decoration: none;
+		color: var(--text);
+		margin: 10px;
+    }
+	a:hover{
+			color: var(--surface1);
+		}
+}
+
+main {
+    flex-grow: 1;
+    background-color: var(--base);
+	border: 1px solid var(--lavender);
+	border-radius: 10px;
+	margin-top: 100px;
+
+    .secondaire {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        background-color: var(--surface1);
+		margin: 10px;
+		border-radius: 10px;
+
+
+        img {
+            border-radius: 7px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50vh;
+			object-fit: cover;
+			object-position: top;
+        }
+    }
+
+    .conteneur_principale {
+        display: flex;
+        padding: 10px;
+		gap: 10px;
+		.partie_gauche{
+			min-height: 100%;
+			min-width: 45%;
+			padding: 20px;
+			border: 1px solid var(--lavender);
+			border-radius: 10px;
+		}
+		.partie_droite{
+			min-height: 100%;
+			min-width: 45%;
+			padding: 20px;
+			border: 1px solid var(--lavender);
+			border-radius: 10px;
+		}
+		a{
+			color: var(--link);
+		}
+		a:hover{
+			color: var(--link-hover);
+		}
+    }
+}
+p.ligne{
+	border-bottom: 1px solid var(--surface2);
+	margin-bottom: 5px;
+	font-weight: bold;
+	font-size: 50px;
+}
+footer{
+	display: flex;
+	justify-content: center;
+	border: 1px solid var(--lavender);
+	border-radius: 10px;
+	a{
+		text-decoration: none;
+		color: var(--text);
+	}
+}
+footer:hover{
+	background-color: var(--lavender);
+	a{
+		color: var(--base);
+	}
+}
+ul{
+	padding: 10px;
+}
+li{
+	padding: 5px;
+	font-size: 20px;
+}
+#projet{
+	margin-top: 10px;
+}
+#button{
+	padding: 5px;
+	border-radius: 10px;
+	background-color: var(--lavender);
+}
+#button:active{
+	background-color: var(--text);
+}
+p{
+	font-size: 20px;;
+}
+@media (max-width:900px){
+	.conteneur_principale{
+		display: flex;
+		flex-direction: column;
+	}
+	header{
+		margin: 9px;
+	}
+}
